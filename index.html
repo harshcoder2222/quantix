@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QUANTIX | Creator Assets</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header class="navbar">
+        <div class="logo">QUANTIX</div>
+        <nav>
+            <a href="#home" class="active">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="#assets">Assets</a>
+            <a href="#about">About</a>
+        </nav>
+    </header>
+
+    <main id="home">
+        <section class="hero">
+            <h1>PREMIUM CREATOR ASSETS</h1>
+            <p>Minimal, responsive, smooth. Unleash your creativity.</p>
+        </section>
+
+        <section id="categories" class="categories-section">
+            <h2 class="section-title">Categories</h2>
+            <div class="category-filters" id="categoryFilters">
+                <!-- Categories dynamically loaded here -->
+            </div>
+        </section>
+
+        <section id="assets" class="assets-grid-container">
+            <div id="assetsGrid" class="assets-grid">
+                <!-- Assets dynamically loaded here -->
+            </div>
+        </section>
+
+        <section id="about" class="about-section">
+            <h2 class="section-title">📬 Contact & Ideas</h2>
+            <div class="about-content">
+                <p>Got an idea, suggestion, or need help with something?</p>
+                <p>I’m always open to creative ideas, feedback, and support requests.</p>
+                <p>Reach out anytime:</p>
+                <p>💬 Discord: <br><a href="https://discord.com/users/1406500661956317215" target="_blank"
+                        class="discord-link">https://discord.com/users/1406500661956317215</a></p>
+                <p class="tagline">Let’s build something clean, modern, and powerful together.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <span id="adminTrigger">admin panel</span>
+    </footer>
+
+    <!-- Asset Modal -->
+    <div id="assetModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="modal-body">
+                <img id="modalImg" src="" alt="Asset Preview">
+                <div class="modal-details">
+                    <h2 id="modalTitle">Asset Title</h2>
+                    <span id="modalCategory" class="badge">Category</span>
+                    <p id="modalDesc">Description goes here...</p>
+                    <div class="price-tag">FREE</div>
+                    <button class="download-btn">Download Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="adminLoginModal" class="modal">
+        <div class="modal-content admin-card">
+            <span class="close-btn admin-close">&times;</span>
+            <h2>Admin Login</h2>
+            <input type="password" id="adminPassword" placeholder="Enter password">
+            <button id="loginBtn">Login</button>
+            <p id="loginError" class="error-msg"></p>
+        </div>
+    </div>
+
+    <!-- Admin Dashboard Modal -->
+    <div id="adminDashboardModal" class="modal">
+        <div class="modal-content admin-dashboard-card">
+            <span class="close-btn dash-close">&times;</span>
+            <h2>Admin Dashboard</h2>
+            <div class="admin-panel-content">
+                <div class="upload-section">
+                    <h3>Upload New Asset</h3>
+                    <input type="text" id="newAssetName" placeholder="Asset Name">
+                    <input type="text" id="newAssetCat" placeholder="Category">
+                    <textarea id="newAssetDesc" placeholder="Description"></textarea>
+                    <label style="color:#aaa; font-size:0.8rem; display:block; margin-bottom: 0.3rem;">Thumbnail Image
+                        (optional):</label>
+                    <input type="file" id="newAssetImg" accept="image/*">
+
+                    <label style="color:#aaa; font-size:0.8rem; display:block; margin-bottom: 0.3rem;">Asset File (the
+                        actual file to download):</label>
+                    <input type="file" id="newAssetFile">
+
+                    <button id="addAssetBtn">Add Asset</button>
+                </div>
+                <div class="manage-section">
+                    <h3>Manage Categories</h3>
+                    <div style="display: flex; gap: 0.5rem; margin-bottom: 1rem;">
+                        <input type="text" id="newCategoryName" placeholder="New Category">
+                        <button id="addCategoryBtn" style="padding: 0.5rem 1rem;">Add</button>
+                    </div>
+                    <div id="adminCategoryList" class="admin-list" style="height: 150px; margin-bottom: 2rem;"></div>
+
+                    <h3>Manage Assets</h3>
+                    <div id="adminAssetList" class="admin-list"></div>
+                </div>
+            </div>
+            <button id="logoutBtn" style="margin-top: 2rem;">Logout</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
